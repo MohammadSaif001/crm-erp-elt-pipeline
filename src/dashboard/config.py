@@ -13,7 +13,6 @@ ENV_FILE = get_config_path()
 load_dotenv(ENV_FILE)
 
 
-
 def _database_setting(environment_name: str, default: str | None = None) -> str:
     """Read a database setting from environment variables."""
     value = os.getenv(environment_name)

@@ -130,6 +130,7 @@ def get_engine(layer: str = "bronze") -> Engine:
         )
         raise
 
+
 def load_to_silver(
     df: pd.DataFrame,
     table_name: str,

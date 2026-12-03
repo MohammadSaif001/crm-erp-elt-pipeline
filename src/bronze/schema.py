@@ -3,7 +3,6 @@
 from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine
 
-
 BRONZE_TABLES = (
     "crm_customers_info",
     "crm_prd_info",
@@ -40,13 +39,14 @@ def ensure_bronze_schema(engine: Engine) -> None:
                 column["name"]: column
                 for column in inspector.get_columns("crm_prd_info")
             }
-            if not str(product_columns["prd_cost"]["type"]).upper().startswith(
-                "VARCHAR"
+            if (
+                not str(product_columns["prd_cost"]["type"])
+                .upper()
+                .startswith("VARCHAR")
             ):
                 connection.execute(
                     text(
-                        "ALTER TABLE `crm_prd_info` "
-                        "MODIFY `prd_cost` VARCHAR(100) NULL"
+                        "ALTER TABLE `crm_prd_info` MODIFY `prd_cost` VARCHAR(100) NULL"
                     )
                 )
         if "crm_sales_details" in existing_tables:
@@ -67,18 +67,14 @@ def ensure_bronze_schema(engine: Engine) -> None:
         if "ingestion_log" in existing_tables:
             options = inspector.get_table_options("ingestion_log")
             if str(options.get("mysql_engine", "")).upper() != "INNODB":
-                connection.execute(
-                    text("ALTER TABLE `ingestion_log` ENGINE=InnoDB")
-                )
+                connection.execute(text("ALTER TABLE `ingestion_log` ENGINE=InnoDB"))
             log_columns = {
-                column["name"]
-                for column in inspector.get_columns("ingestion_log")
+                column["name"] for column in inspector.get_columns("ingestion_log")
             }
             if "batch_id" not in log_columns:
                 connection.execute(
                     text(
-                        "ALTER TABLE `ingestion_log` "
-                        "ADD COLUMN batch_id CHAR(36) NULL"
+                        "ALTER TABLE `ingestion_log` ADD COLUMN batch_id CHAR(36) NULL"
                     )
                 )
             indexes = {
