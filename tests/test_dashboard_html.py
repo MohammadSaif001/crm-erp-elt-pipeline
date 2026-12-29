@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 from starlette.requests import Request
 
-from dashboard import main as dashboard
+from crm_erp_pipeline.dashboard import main as dashboard
 
 
 def request_app(path: str, method: str = "GET") -> dict:
