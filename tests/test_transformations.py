@@ -18,47 +18,47 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 # Import transformation functions from each silver module
-from src.extract.validate_schema import validate_schema
-from src.silver.crm.crm_customers import (
+from crm_erp_pipeline.extract.validate_schema import validate_schema
+from crm_erp_pipeline.silver.crm.crm_customers import (
     deduplicate_latest_by_date,
     remove_null_primary_keys,
     schema_customer,
 )
-from src.silver.crm.crm_customers import (
+from crm_erp_pipeline.silver.crm.crm_customers import (
     enforce_schema as cust_enforce_schema,
 )
-from src.silver.crm.crm_customers import (
+from crm_erp_pipeline.silver.crm.crm_customers import (
     normalize_data as cust_normalize,
 )
-from src.silver.crm.crm_customers import (
+from crm_erp_pipeline.silver.crm.crm_customers import (
     standardize_data as cust_standardize,
 )
-from src.silver.crm.crm_products import (
+from crm_erp_pipeline.silver.crm.crm_products import (
     enforce_schema as prod_enforce_schema,
 )
-from src.silver.crm.crm_products import (
+from crm_erp_pipeline.silver.crm.crm_products import (
     normalize_data as prod_normalize,
 )
-from src.silver.crm.crm_products import (
+from crm_erp_pipeline.silver.crm.crm_products import (
     schema_products,
     transform_crm_products,
 )
-from src.silver.crm.crm_products import (
+from crm_erp_pipeline.silver.crm.crm_products import (
     standardize_data as prod_standardize,
 )
-from src.silver.crm.crm_sales import (
+from crm_erp_pipeline.silver.crm.crm_sales import (
     clean_sales_data,
     datetime_conversion,
     schema_sales,
     validate_data,
 )
-from src.silver.crm.crm_sales import (
+from crm_erp_pipeline.silver.crm.crm_sales import (
     enforce_schema as sales_enforce_schema,
 )
-from src.silver.crm.crm_sales import (
+from crm_erp_pipeline.silver.crm.crm_sales import (
     normalize_data as sales_normalize,
 )
-from src.silver.erp.erp_customers import (
+from crm_erp_pipeline.silver.erp.erp_customers import (
     apply_value_replacements,
     customer_replacemts,
     location_replacements,

@@ -1,0 +1,2 @@
+[console_scripts]
+elt = crm_erp_pipeline.pipeline:main

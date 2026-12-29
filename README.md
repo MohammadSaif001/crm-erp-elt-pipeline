@@ -117,8 +117,10 @@ Gold-layer schema is documented in [`docs/data_catalog.md`](docs/data_catalog.md
 
 ## Run with Docker
 
-Copy the Docker environment template to `.env`. The pipeline must use
-`DB_HOST=mysql` because `mysql` is the Compose service name:
+Copy the environment template to `.env`. For local `uv run` commands it uses
+`127.0.0.1:3307`, the MySQL port published on the host. Docker Compose
+overrides those two settings inside its pipeline and dashboard containers to
+use `mysql:3306` on the Compose network.
 
 ```bash
 cp .env.example .env
@@ -161,6 +163,11 @@ Run the full ELT process from the repository root:
 uv run elt --run-pipeline
 ```
 
+For this host-based command, make sure MySQL is running with
+`docker compose up -d mysql`; the local `.env` must use `DB_HOST=127.0.0.1`
+and `DB_PORT=3307`. Use `docker compose run --rm pipeline` to run the pipeline
+inside Docker instead.
+
 The pipeline reads the six CSV files under `data/raw/`, creates the configured
 Bronze, Silver, and Gold databases and tables, and writes execution details to
 `data/logs/pipeline.log`. You can run an individual layer with `uv run elt
@@ -173,7 +180,7 @@ The dashboard is built with FastAPI, Jinja, and SQLAlchemy. It can be started
 from the repository root:
 
 ```bash
-uv run uvicorn dashboard.app:app --reload --port 8000
+uv run uvicorn crm_erp_pipeline.dashboard.app:app --reload --port 8000
 ```
 
 The dashboard can also be launched through the pipeline CLI with

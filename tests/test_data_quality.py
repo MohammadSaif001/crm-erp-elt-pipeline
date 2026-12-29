@@ -1,9 +1,9 @@
 import pytest
 
-from src.database_checks.check_duplicates import check_duplicates
-from src.database_checks.check_fk_integrity import check_fk_integrity
-from src.database_checks.check_nulls import check_nulls
-from src.database_checks.check_row_counts import compare_layers, get_row_counts
+from crm_erp_pipeline.database_checks.check_duplicates import check_duplicates
+from crm_erp_pipeline.database_checks.check_fk_integrity import check_fk_integrity
+from crm_erp_pipeline.database_checks.check_nulls import check_nulls
+from crm_erp_pipeline.database_checks.check_row_counts import compare_layers, get_row_counts
 
 pytestmark = pytest.mark.integration
 
@@ -14,9 +14,9 @@ class TestDuplicates:
     def test_silver_no_duplicates(self):
         results = check_duplicates("silver")
         for table, info in results.items():
-            assert info["status"] == "PASS", (
-                f"Silver table '{table}' has {info.get('duplicate_count', '?')} duplicate rows"
-            )
+            assert (
+                info["status"] == "PASS"
+            ), f"Silver table '{table}' has {info.get('duplicate_count', '?')} duplicate rows"
 
 
 """
@@ -37,9 +37,9 @@ class TestNulls:
         results = check_nulls("silver")
         for table, checks in results.items():
             for check in checks:
-                assert check["status"] == "PASS", (
-                    f"Silver {table}.{check['column']} has {check.get('null_count', '?')} NULLs"
-                )
+                assert (
+                    check["status"] == "PASS"
+                ), f"Silver {table}.{check['column']} has {check.get('null_count', '?')} NULLs"
 
 
 class TestRowCounts:
@@ -54,9 +54,9 @@ class TestRowCounts:
     def test_silver_lte_bronze(self):
         comparison = compare_layers("bronze", "silver")
         for table, info in comparison.items():
-            assert info["silver_count"] <= info["bronze_count"], (
-                f"{table}: silver ({info['silver_count']}) > bronze ({info['bronze_count']})"
-            )
+            assert (
+                info["silver_count"] <= info["bronze_count"]
+            ), f"{table}: silver ({info['silver_count']}) > bronze ({info['bronze_count']})"
 
 
 class TestForeignKeyIntegrity:

@@ -4,10 +4,10 @@ services:
     container_name: crm_erp_mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${BRONZE_DB:-bronze_db}
+      MYSQL_USER: ${DB_USER:?Set DB_USER in .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
 
     ports:
       - "3307:3306"
@@ -29,6 +29,9 @@ services:
     build: .
     container_name: crm_erp_pipeline
     env_file: .env
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
     command: ["elt", "--run-pipeline"]
     volumes:
       - ./data:/app/data
@@ -41,7 +44,10 @@ services:
     build: .
     container_name: crm_erp_dashboard
     env_file: .env
-    command: ["uvicorn", "dashboard.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+    command: ["uvicorn", "crm_erp_pipeline.dashboard.app:app", "--host", "0.0.0.0", "--port", "8000"]
     ports:
       - "8000:8000"
     depends_on:

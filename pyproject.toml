@@ -3,10 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "data-engineering-project"
+name = "elt_pipeline"
 version = "0.1.0"
 description = "CRM and ERP ELT pipeline with a FastAPI operations dashboard"
-readme = "README.md"
 requires-python = ">=3.11"
 
 dependencies = [
@@ -24,45 +23,23 @@ dependencies = [
 ]
 
 [project.scripts]
-elt = "src.pipeline:main"
+elt = "crm_erp_pipeline.pipeline:main"
 
 [dependency-groups]
 dev = [
+    "black>=26.12.0",
     "pytest>=7.0",
 ]
 
 [tool.setuptools]
-package-dir = { "" = "src", "src" = "src" }
-packages = [
-    "src",
-    "src.bronze",
-    "src.core",
-    "src.dashboard",
-    "src.dashboard.database",
-    "src.dashboard.utils",
-    "src.data_engineering_project",
-    "src.database_checks",
-    "src.extract",
-    "src.gold",
-    "src.silver",
-    "src.silver.crm",
-    "src.silver.erp",
-    "bronze",
-    "core",
-    "dashboard",
-    "dashboard.database",
-    "dashboard.utils",
-    "data_engineering_project",
-    "database_checks",
-    "extract",
-    "gold",
-    "silver",
-    "silver.crm",
-    "silver.erp",
-]
+package-dir = { "" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["crm_erp_pipeline*"]
 
 [tool.setuptools.package-data]
-dashboard = [
+"crm_erp_pipeline.dashboard" = [
     "assets/**/*",
     "templates/**/*.html",
 ]
